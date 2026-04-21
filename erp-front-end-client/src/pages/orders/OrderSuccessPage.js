@@ -1,0 +1,17 @@
+import { jsx as _jsx, jsxs as _jsxs } from "react/jsx-runtime";
+import { Link, useParams } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { CheckCircle2, Package } from 'lucide-react';
+import AppLayout from '@/components/layout/AppLayout';
+import { Button, Card, CardBody, Skeleton } from '@/components/ui';
+import { useOrderQuery } from '@/hooks/useOrders';
+import { formatPrice, formatDate, handleApiError, toNumber } from '@/utils';
+import { ErrorState } from '@/components/shared/ErrorState';
+function OrderSuccessPage() {
+    const { orderId = '' } = useParams();
+    const reduce = useReducedMotion();
+    const orderQuery = useOrderQuery(orderId);
+    const order = orderQuery.data;
+    return (_jsx(AppLayout, { children: _jsxs("section", { className: "mx-auto max-w-lg space-y-8 text-center", children: [_jsx(motion.div, { initial: reduce ? false : { scale: 0, opacity: 0 }, animate: reduce ? undefined : { scale: 1, opacity: 1 }, transition: { type: 'spring', stiffness: 260, damping: 18 }, className: "mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-green-100", children: _jsx(CheckCircle2, { className: "h-14 w-14 text-green-600", strokeWidth: 2 }) }), _jsxs("div", { children: [_jsx("h1", { className: "text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl", children: "Commande confirm\u00E9e" }), _jsx("p", { className: "mt-2 text-sm text-gray-600", children: "Merci ! Votre commande a bien \u00E9t\u00E9 enregistr\u00E9e." })] }), orderQuery.isLoading ? (_jsx(Skeleton, { className: "h-40 w-full rounded-2xl" })) : orderQuery.isError || !order ? (_jsx(ErrorState, { message: handleApiError(orderQuery.error, 'Impossible de charger le récapitulatif.'), onRetry: () => void orderQuery.refetch() })) : (_jsx(Card, { className: "rounded-2xl text-left shadow-sm", children: _jsxs(CardBody, { className: "space-y-4", children: [_jsxs("div", { className: "flex items-center justify-between gap-2", children: [_jsx("span", { className: "text-sm text-gray-500", children: "Commande" }), _jsxs("span", { className: "font-mono text-sm font-semibold text-gray-900", children: ["#", order.orderNumber ?? order.id.slice(-8).toUpperCase()] })] }), _jsxs("div", { className: "flex items-center justify-between gap-2 text-sm text-gray-600", children: [_jsx("span", { children: formatDate(order.createdAt) }), _jsx("span", { className: "font-semibold text-primary", children: formatPrice(order.total) })] }), _jsx("ul", { className: "space-y-2 border-t border-gray-100 pt-3 text-sm", children: order.items.map((line) => (_jsxs("li", { className: "flex justify-between gap-2 text-gray-700", children: [_jsxs("span", { children: [line.menuItem.name, " \u00D7 ", line.quantity] }), _jsx("span", { className: "shrink-0 text-gray-900", children: formatPrice(toNumber(line.unitPrice ?? line.price ?? 0) * line.quantity) })] }, line.id))) })] }) })), _jsxs("div", { className: "flex flex-col gap-3 sm:flex-row sm:justify-center", children: [_jsx(Link, { to: `/orders/track/${orderId}`, className: "sm:flex-1 sm:max-w-xs", children: _jsxs(Button, { className: "w-full gap-2 rounded-xl", variant: "primary", children: [_jsx(Package, { className: "h-4 w-4" }), "Suivre ma commande"] }) }), _jsx(Link, { to: "/orders", className: "sm:flex-1 sm:max-w-xs", children: _jsx(Button, { variant: "outline", className: "w-full rounded-xl", children: "Voir mes commandes" }) })] })] }) }));
+}
+export default OrderSuccessPage;

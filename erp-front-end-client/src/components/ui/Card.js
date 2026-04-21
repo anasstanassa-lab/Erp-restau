@@ -1,0 +1,12 @@
+import { jsx as _jsx } from "react/jsx-runtime";
+import React from 'react';
+import { cn } from '@/lib/utils';
+const Card = React.forwardRef(({ className = '', ...props }, ref) => (_jsx("div", { ref: ref, className: cn('rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-shadow hover:shadow-md', className), ...props })));
+Card.displayName = 'Card';
+const CardHeader = React.forwardRef(({ className = '', ...props }, ref) => (_jsx("div", { ref: ref, className: cn('border-b border-border px-6 py-4', className), ...props })));
+CardHeader.displayName = 'CardHeader';
+const CardBody = React.forwardRef(({ className = '', ...props }, ref) => (_jsx("div", { ref: ref, className: cn('px-6 py-4', className), ...props })));
+CardBody.displayName = 'CardBody';
+const CardFooter = React.forwardRef(({ className = '', ...props }, ref) => (_jsx("div", { ref: ref, className: cn('rounded-b-xl border-t border-border bg-muted/50 px-6 py-4', className), ...props })));
+CardFooter.displayName = 'CardFooter';
+export { Card, CardHeader, CardBody, CardFooter };
